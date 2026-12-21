@@ -1782,7 +1782,7 @@ html.motion .stg > li.is-lead .stc:hover .stc-img img { transform: translateY(ca
   if (!RV.clients.some(function (c) { return !c.placeholder; })) $('.reviews .seg').hidden = true;
 
   /* ---------- заявка ---------- */
-  AP.Quiz.mount($('#qz-form'), $('#qz-preview'), { source: 'EN site' });
+  AP.Quiz.mount($('#qz-form'), $('#qz-preview'), { source: 'EN site', endpoint: 'https://worker-production-70005fd1.up.railway.app/lead' });
 })();
 </script>
 </body>
