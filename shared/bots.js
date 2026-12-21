@@ -121,7 +121,7 @@
   }
   function mountKebab(stage, bot) {
     // меню гостя берёт язык из localStorage (общий origin): открываем его на языке страницы
-    try { localStorage.setItem('kr_lang', window.AP_LANG === 'en' ? 'en' : 'ru'); } catch (e) {}
+    try { localStorage.setItem('kr_lang', ['en', 'ar'].indexOf(window.AP_LANG) > -1 ? window.AP_LANG : 'ru'); } catch (e) {}
     stage.innerHTML =
       '<div class="kr-split">' +
       T('<div><p class="kr-label">Телефон гостя · стол 7</p><div class="kr-guest"><div class="kr-guest-screen"><iframe title="Меню Kebab &amp; Rice — заказ со стола" src="') + bot.guest + '"></iframe></div></div></div>' +

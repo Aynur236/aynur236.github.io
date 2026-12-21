@@ -12,6 +12,7 @@
 <link rel="canonical" href="https://aynur236.github.io/">
 <link rel="alternate" hreflang="ru" href="https://aynur236.github.io/">
 <link rel="alternate" hreflang="en" href="https://aynur236.github.io/en/">
+<link rel="alternate" hreflang="ar" href="https://aynur236.github.io/ar/">
 <link rel="alternate" hreflang="x-default" href="https://aynur236.github.io/">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ru_RU">
@@ -832,6 +833,7 @@ html.motion .stg > li.is-lead .stc:hover .stc-img img { transform: translateY(ca
   .hero-media video { display: none; }
   .br-caret, .term .cur, .skel i, .mt-typing i, .br-view.is-live .br-shot { animation: none !important; }
 }
+.mb-right .mb-lang + .mb-lang { margin-inline-start: -4px; }
 </style>
 </head>
 <body>
@@ -844,7 +846,7 @@ html.motion .stg > li.is-lead .stc:hover .stc-img img { transform: translateY(ca
       <a href="#works">Работы</a><a href="#bots">Боты</a><a href="#about">Обо мне</a><a href="#training">Обучение</a><a href="#students">Ученики</a><a href="#reviews">Отзывы</a>
     </nav>
     <div class="mb-right">
-      <a class="mb-lang" href="en/" hreflang="en" lang="en" aria-label="English version">EN</a>
+      <a class="mb-lang" href="/en/" hreflang="en" lang="en" aria-label="English version">EN</a><a class="mb-lang" href="/ar/" hreflang="ar" lang="ar" aria-label="النسخة العربية">AR</a>
       <a class="btn btn-lamp" href="#lead">Обсудить проект</a>
       <button class="mb-menu" type="button" aria-expanded="false" aria-controls="mbDrop" aria-label="Меню">
         <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M3 5h12M3 9h12M3 13h12"/></svg>
@@ -854,7 +856,8 @@ html.motion .stg > li.is-lead .stc:hover .stc-img img { transform: translateY(ca
 </header>
 <nav class="mb-drop" id="mbDrop" hidden aria-label="Меню">
   <a href="#works">Работы</a><a href="#bots">Боты и мини-аппы</a><a href="#about">Обо мне</a><a href="#training">Обучение Halal Code</a><a href="#students">Сайты учеников</a><a href="#reviews">Отзывы</a>
-  <a class="mb-drop-lang" href="en/" hreflang="en" lang="en">English version</a>
+  <a class="mb-drop-lang" href="/en/" hreflang="en" lang="en">English version</a>
+  <a class="mb-drop-lang" href="/ar/" hreflang="ar" lang="ar">النسخة العربية</a>
   <hr><a class="mb-drop-cta" href="#lead">Обсудить проект</a>
 </nav>
 
@@ -1211,7 +1214,7 @@ html.motion .stg > li.is-lead .stc:hover .stc-img img { transform: translateY(ca
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function hhmm() { var d = new Date(); return ('0' + d.getHours()).slice(-2) + ':' + ('0' + d.getMinutes()).slice(-2); } // время в пузыре сообщения сцены
-  function plural(n, a, b, c) { if (window.AP_LANG === 'en') return n === 1 ? a : b; var m = n % 10, h = n % 100; return m === 1 && h !== 11 ? a : m >= 2 && m <= 4 && (h < 10 || h >= 20) ? b : c; }
+  function plural(n, a, b, c) { if (window.AP_LANG !== 'ru') return n === 1 ? a : b; var m = n % 10, h = n % 100; return m === 1 && h !== 11 ? a : m >= 2 && m <= 4 && (h < 10 || h >= 20) ? b : c; }
   function host(u) { try { return new URL(u).host.replace(/^www\./, ''); } catch (e) { return u; } }
   var ICON_OUT = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M5 3h8v8M13 3 3 13"/></svg>';
   var ICON_EYE = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M1.5 8S4 3.5 8 3.5 14.5 8 14.5 8 12 12.5 8 12.5 1.5 8 1.5 8Z"/><circle cx="8" cy="8" r="2"/></svg>';

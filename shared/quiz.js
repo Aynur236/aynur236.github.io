@@ -9,7 +9,7 @@
   function mount(host, previewHost, opts) {
     opts = opts || {};
     var steps = window.AP.QUIZ, L = window.APLead, TG = window.AP.TG;
-    var st = { need: [], niche: '', budget: '', when: '', name: '', contact: '', consent: false, source: opts.source || '', lang: window.AP_LANG === 'en' ? 'en' : 'ru' };
+    var st = { need: [], niche: '', budget: '', when: '', name: '', contact: '', consent: false, source: opts.source || '', lang: ['en', 'ar'].indexOf(window.AP_LANG) > -1 ? window.AP_LANG : 'ru' };
     var i = 0, lastChanged = null, previewMsg = null;
 
     host.innerHTML = '<form class="qz" novalidate><div class="qz-progress" aria-hidden="true">' +

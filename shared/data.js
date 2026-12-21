@@ -3,7 +3,7 @@
 /* Язык страницы: <html lang="en"> → английская версия. Переводы — shared/data.en.js (window.AP_EN), он грузится раньше этого файла. */
 window.AP_LANG = (document.documentElement.getAttribute('lang') || 'ru').slice(0, 2);
 // перевод строк интерфейса компонентов: на русской странице возвращает строку как есть
-window.APT = function (s) { return (window.AP_LANG === 'en' && window.AP_EN && window.AP_EN.ui[s]) || s; };
+window.APT = function (s) { return (window.AP_LANG !== 'ru' && window.AP_EN && window.AP_EN.ui[s]) || s; };
 
 window.AP = (function () {
   var IMG = '/shared/img/';
@@ -228,6 +228,6 @@ window.AP = (function () {
     BOTS: BOTS, TRAINING: TRAINING, WINS: WINS, STUDENT_SITES: STUDENT_SITES,
     REVIEWS: REVIEWS, PROCESS: PROCESS, QUIZ: QUIZ,
   };
-  if (window.AP_LANG === 'en' && window.AP_EN) window.AP_EN.apply(AP, IMG);
+  if (window.AP_LANG !== 'ru' && window.AP_EN) window.AP_EN.apply(AP, IMG);
   return AP;
 })();

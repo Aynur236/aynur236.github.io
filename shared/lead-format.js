@@ -12,7 +12,13 @@
     budget: ['Under $500', '$500–1,000', '$1,000–2,000', '$2,000+', 'Not sure yet'],
     when: ['ASAP', 'Within a month', 'No rush, just exploring'],
   };
-  function allowed(field, v) { return OPTIONS[field].indexOf(v) > -1 || OPTIONS_EN[field].indexOf(v) > -1; }
+  // арабская страница: бюджет в риялах
+  var OPTIONS_AR = {
+    need: ['موقع أو صفحة هبوط', 'متجر إلكتروني', 'بوت Telegram', 'Telegram Mini App', 'نظام محاسبة / CRM', 'أريد أن أتعلم بناءها'],
+    budget: ['أقل من 2,000 ريال', '2,000–4,000 ريال', '4,000–8,000 ريال', '8,000+ ريال', 'لم أحدد بعد'],
+    when: ['في أقرب وقت', 'خلال شهر', 'لا أستعجل، أستكشف فقط'],
+  };
+  function allowed(field, v) { return OPTIONS[field].indexOf(v) > -1 || OPTIONS_EN[field].indexOf(v) > -1 || OPTIONS_AR[field].indexOf(v) > -1; }
   var LIMITS = { niche: 600, name: 80, contact: 80 };
 
   function esc(s) {
@@ -26,16 +32,18 @@
       ph: { need: 'что нужно', niche: 'о бизнесе', budget: 'бюджет', when: 'срок', name: 'имя', contact: 'контакт' } },
     en: { head: 'New request from the portfolio', need: 'Needs', niche: 'Business', budget: 'Budget', when: 'Timing', name: 'Name', contact: 'Contact',
       ph: { need: 'what you need', niche: 'about the business', budget: 'budget', when: 'timing', name: 'name', contact: 'contact' } },
+    ar: { head: 'طلب جديد من الموقع', need: 'المطلوب', niche: 'النشاط', budget: 'الميزانية', when: 'الموعد', name: 'الاسم', contact: 'التواصل',
+      ph: { need: 'ما المطلوب', niche: 'عن النشاط', budget: 'الميزانية', when: 'الموعد', name: 'الاسم', contact: 'وسيلة التواصل' } },
   };
   /* d = { need:[], niche, budget, when, name, contact, source, lang }
      empty — чем подставить незаполненное (в превью — серый плейсхолдер).
      lang 'en' — подписи по-английски: превью на английской странице совпадает с тем, что придёт в Telegram */
   function format(d, empty) {
     d = d || {};
-    var Lb = LABELS[d.lang === 'en' ? 'en' : 'ru'];
+    var Lb = LABELS[LABELS[d.lang] ? d.lang : 'ru'];
     var E = function (v, k) { return v && String(v).length ? esc(v) : (empty ? empty(Lb.ph[k]) : '—'); };
     var need = d.need && d.need.length ? d.need.map(esc).join(', ') : (empty ? empty(Lb.ph.need) : '—');
-    var learn = d.need && (d.need.indexOf('Хочу научиться сам') > -1 || d.need.indexOf('I want to learn to build them') > -1);
+    var learn = d.need && (d.need.indexOf('Хочу научиться сам') > -1 || d.need.indexOf('I want to learn to build them') > -1 || d.need.indexOf('أريد أن أتعلم بناءها') > -1);
     return (learn ? '🎓' : '🔥') + ' <b>' + Lb.head + '</b>' + (d.source ? ' · ' + esc(d.source) : '') + '\n\n' +
       '🧩 <b>' + Lb.need + ':</b> ' + need + '\n' +
       '🏪 <b>' + Lb.niche + ':</b> ' + E(d.niche, 'niche') + '\n' +
@@ -61,7 +69,7 @@
     return age >= 0 && age < 2 * 60 * 60 * 1000 && p[1] === tokHash(ts + SALT);
   }
 
-  var api = { LABELS: LABELS, OPTIONS: OPTIONS, OPTIONS_EN: OPTIONS_EN, allowed: allowed, LIMITS: LIMITS, format: format, esc: esc, token: token, validToken: validToken };
+  var api = { LABELS: LABELS, OPTIONS: OPTIONS, OPTIONS_EN: OPTIONS_EN, OPTIONS_AR: OPTIONS_AR, allowed: allowed, LIMITS: LIMITS, format: format, esc: esc, token: token, validToken: validToken };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.APLead = api;
 })(this);
