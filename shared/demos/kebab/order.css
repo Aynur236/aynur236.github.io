@@ -1,0 +1,311 @@
+/* ==========================================================================
+   Kebab & Rice — стили корзины заказа (Фаза 1)
+   В тон сайту: оранжевый бренд, светлая/тёмная тема через [data-theme].
+   Использует переменные сайта, но имеет и запасные значения.
+   ========================================================================== */
+
+:root {
+  --kr-brand: var(--brand, #f2921d);
+  --kr-ink: var(--ink, #1c1917);
+  --kr-card: var(--card, #ffffff);
+  --kr-line: var(--line, #ececec);
+  --kr-shadow: 0 8px 30px rgba(0, 0, 0, 0.18);
+}
+[data-theme="dark"] {
+  --kr-card: #22201d;
+  --kr-line: #3a352f;
+  --kr-ink: #f4efe9;
+  --kr-shadow: 0 8px 30px rgba(0, 0, 0, 0.5);
+}
+
+/* Уважать атрибут hidden: без этого display:flex/… ниже перекрывает [hidden]
+   и корзина/плашка показываются всегда. Атрибутный селектор специфичнее класса. */
+.kr-cart-bar[hidden],
+.kr-cart-modal[hidden] { display: none; }
+
+/* кнопка «＋» на карточке блюда */
+.add-btn {
+  border: 0;
+  background: var(--kr-brand);
+  color: #fff;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  font-size: 1.25rem;
+  line-height: 1;
+  cursor: pointer;
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.12s ease, filter 0.12s ease;
+}
+.add-btn:hover { filter: brightness(1.05); }
+.add-btn:active { transform: scale(0.9); }
+
+/* цена — слева, кнопка «＋» — в правый угол карточки */
+.dish-price { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+/* варианты (XL/S и т.п.): компактная «＋» внутри пилюли, не распирает её */
+.dish-var { display: inline-flex; align-items: center; }
+.dish-var .add-btn { width: 22px; height: 22px; font-size: 0.95rem; margin-inline-start: 5px; }
+.kr-pulse { animation: kr-pulse 0.32s ease; }
+@keyframes kr-pulse {
+  0% { transform: scale(1); }
+  45% { transform: scale(1.35); }
+  100% { transform: scale(1); }
+}
+
+/* плавающая панель снизу */
+.kr-cart-bar {
+  position: fixed;
+  left: 50%;
+  bottom: calc(18px + env(safe-area-inset-bottom, 0px) + var(--kr-vv-bottom, 0px));
+  transform: translateX(-50%);
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: min(440px, calc(100% - 32px));
+  padding: 13px 18px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--kr-brand);
+  color: #fff;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: var(--kr-shadow);
+  animation: kr-rise 0.28s ease;
+}
+@keyframes kr-rise {
+  from { transform: translate(-50%, 20px); opacity: 0; }
+  to { transform: translate(-50%, 0); opacity: 1; }
+}
+.kr-cart-count {
+  background: rgba(255, 255, 255, 0.28);
+  border-radius: 50%;
+  width: 26px;
+  height: 26px;
+  display: grid;
+  place-items: center;
+  font-size: 0.9rem;
+}
+.kr-cart-sum { margin-inline-start: auto; }
+
+/* модалка снизу (bottom sheet) */
+.kr-cart-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 70;
+  background: rgba(0, 0, 0, 0.45);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+.kr-cart-sheet {
+  width: min(520px, 100%);
+  max-height: 86vh;
+  overflow-y: auto;
+  background: var(--kr-card);
+  color: var(--kr-ink);
+  border-radius: 20px 20px 0 0;
+  padding: 18px 18px 24px;
+  box-shadow: var(--kr-shadow);
+  animation: kr-sheet 0.26s ease;
+}
+@keyframes kr-sheet {
+  from { transform: translateY(30px); opacity: 0.6; }
+  to { transform: translateY(0); opacity: 1; }
+}
+.kr-cart-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+.kr-cart-head h3 { margin: 0; font-size: 1.25rem; }
+.kr-x {
+  border: 0;
+  background: none;
+  color: var(--kr-ink);
+  font-size: 1.15rem;
+  cursor: pointer;
+  opacity: 0.6;
+}
+.kr-x:hover { opacity: 1; }
+
+.kr-line {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--kr-line);
+}
+.kr-line-name { flex: 1; }
+.kr-line-sum { font-weight: 700; min-width: 46px; text-align: end; }
+.kr-empty { text-align: center; opacity: 0.6; padding: 22px 0; }
+
+.kr-stepper {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+.kr-stepper button {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 1px solid var(--kr-line);
+  background: transparent;
+  color: var(--kr-ink);
+  font-size: 1.05rem;
+  line-height: 1;
+  cursor: pointer;
+}
+.kr-stepper b { min-width: 18px; text-align: center; }
+
+/* тумблер «На столе / С собой» */
+.kr-type { display: flex; gap: 8px; margin: 12px 0 6px; }
+.kr-type-btn {
+  flex: 1;
+  padding: 10px 8px;
+  border: 1px solid var(--kr-line);
+  border-radius: 10px;
+  background: transparent;
+  color: var(--kr-ink);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+.kr-type-btn.active { background: var(--kr-brand); color: #fff; border-color: var(--kr-brand); }
+
+.kr-cart-table {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 14px 0 8px;
+  font-weight: 600;
+}
+.kr-table-inp {
+  flex: 1;
+  padding: 10px 12px;
+  border: 1px solid var(--kr-line);
+  border-radius: 10px;
+  background: transparent;
+  color: var(--kr-ink);
+  font: inherit;
+}
+.kr-table-inp[readonly] { opacity: 0.75; }
+.kr-invalid { border-color: #e23b3b; }
+
+.kr-note {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--kr-line);
+  border-radius: 10px;
+  background: transparent;
+  color: var(--kr-ink);
+  font: inherit;
+  resize: vertical;
+  margin-bottom: 12px;
+}
+
+.kr-send {
+  width: 100%;
+  padding: 14px;
+  border: 0;
+  border-radius: 12px;
+  background: var(--kr-brand);
+  color: #fff;
+  font: inherit;
+  font-weight: 700;
+  font-size: 1.02rem;
+  cursor: pointer;
+}
+.kr-send:disabled { opacity: 0.5; cursor: default; }
+.kr-hint { text-align: center; opacity: 0.6; font-size: 0.85rem; margin: 8px 0 0; }
+
+.kr-done { text-align: center; padding: 26px 8px 8px; }
+.kr-done-ico {
+  width: 64px;
+  height: 64px;
+  margin: 0 auto 14px;
+  border-radius: 50%;
+  background: #1e9e5a;
+  color: #fff;
+  font-size: 2rem;
+  display: grid;
+  place-items: center;
+}
+.kr-done h3 { margin: 0 0 6px; }
+.kr-done p { opacity: 0.75; margin: 0 0 18px; }
+
+/* ---------- плашка статуса заказа (внизу, вместо корзины) ---------- */
+.kr-status-pill {
+  position: fixed;
+  left: 50%;
+  bottom: calc(18px + env(safe-area-inset-bottom, 0px) + var(--kr-vv-bottom, 0px));
+  transform: translateX(-50%);
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: min(440px, calc(100% - 32px));
+  padding: 11px 14px 11px 18px;
+  border-radius: 999px;
+  background: var(--kr-card);
+  color: var(--kr-ink);
+  border: 1px solid var(--kr-line);
+  box-shadow: var(--kr-shadow);
+  animation: kr-rise 0.28s ease;
+}
+.kr-status-pill[hidden] { display: none; }
+.kr-st-emoji { flex: none; display: inline-flex; align-items: center; }
+.kr-st-emoji svg { width: 26px; height: 26px; }
+.kr-st-text { display: flex; flex-direction: column; line-height: 1.25; min-width: 0; }
+.kr-st-text b { font-size: 1rem; }
+.kr-st-text small {
+  opacity: 0.6;
+  font-size: 0.8rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.kr-st-x {
+  margin-inline-start: auto;
+  flex: none;
+  border: 0;
+  background: none;
+  color: var(--kr-ink);
+  opacity: 0.45;
+  font-size: 1rem;
+  cursor: pointer;
+  padding: 4px;
+}
+.kr-st-x:hover { opacity: 1; }
+/* «Готов» — зелёный акцент + разовый пульс */
+.kr-status-pill.kr-st-ready {
+  background: #e8f7ee;
+  border-color: #bfe6cd;
+  color: #14653a;
+  animation: kr-rise 0.28s ease, kr-ready-pulse 1.3s ease 1;
+}
+[data-theme="dark"] .kr-status-pill.kr-st-ready {
+  background: #17351f;
+  border-color: #2c6b45;
+  color: #c7f0d6;
+}
+.kr-status-pill.kr-st-paid {
+  background: #eef2f6;
+  border-color: #d5dde6;
+  color: #3a4a5a;
+}
+[data-theme="dark"] .kr-status-pill.kr-st-paid { background: #23282e; border-color: #3a424c; color: #c3ccd6; }
+.kr-status-pill.kr-st-cancelled { opacity: 0.9; }
+@keyframes kr-ready-pulse {
+  0% { box-shadow: 0 0 0 0 rgba(30, 158, 90, 0.45); }
+  100% { box-shadow: 0 0 0 20px rgba(30, 158, 90, 0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kr-cart-bar, .kr-cart-sheet, .kr-pulse, .kr-status-pill { animation: none; }
+}

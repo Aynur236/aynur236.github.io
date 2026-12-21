@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /shared/demos/
+
+Sitemap: https://aynur236.github.io/sitemap.xml

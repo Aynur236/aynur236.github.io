@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="ru" dir="ltr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Меню — Kebab &amp; Rice | Медина</title>
+  <meta name="description" content="Меню Kebab & Rice: кебаб, плов, лагман, самса, пиде, супы, салаты и напитки — с фото и ценами. Медина." />
+  <meta name="theme-color" content="#F2921D" />
+  <link rel="icon" type="image/png" href="assets/favicon.png" />
+  <link rel="apple-touch-icon" href="assets/favicon.png" />
+  <link rel="canonical" href="https://kebab-and-rice-site.vercel.app/menu" />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Kebab & Rice" />
+  <meta property="og:url" content="https://kebab-and-rice-site.vercel.app/menu" />
+  <meta property="og:title" content="Меню Kebab & Rice — фото и цены" />
+  <meta property="og:description" content="Кебаб, плов, лагман, самса, пиде, супы, салаты и напитки — с фото и ценами. Медина." />
+  <meta property="og:image" content="https://kebab-and-rice-site.vercel.app/assets/og-cover.jpg" />
+
+  <link rel="stylesheet" href="fonts.css" />
+
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="menu.css" />
+  <link rel="stylesheet" href="order.css" />
+  <script src="theme.js"></script>
+</head>
+<body class="menu-page">
+
+  <!-- Header -->
+  <header class="mp-header">
+    <div class="container mp-header-inner">
+      <a href="index.html" class="brand" aria-label="Kebab & Rice">
+        <img src="assets/logo-ink.png" alt="Kebab & Rice" class="brand-logo" />
+      </a>
+      <div class="mp-actions">
+        <div class="lang-switch" id="langSwitch" role="group" aria-label="Language"></div>
+        <button class="theme-toggle" data-theme-toggle type="button" aria-label="Тёмная тема">
+          <svg class="ic-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" fill="currentColor"/></svg>
+          <svg class="ic-sun" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10zm0-5a1 1 0 0 1 1 1v1a1 1 0 1 1-2 0V3a1 1 0 0 1 1-1zm0 17a1 1 0 0 1 1 1v1a1 1 0 1 1-2 0v-1a1 1 0 0 1 1-1zM3 11h1a1 1 0 1 1 0 2H3a1 1 0 1 1 0-2zm17 0h1a1 1 0 1 1 0 2h-1a1 1 0 1 1 0-2zM5.6 5.6a1 1 0 0 1 1.4 0l.7.7A1 1 0 0 1 6.3 7.7l-.7-.7a1 1 0 0 1 0-1.4zm11.3 11.3a1 1 0 0 1 1.4 0l.7.7a1 1 0 0 1-1.4 1.4l-.7-.7a1 1 0 0 1 0-1.4zm1.4-11.3a1 1 0 0 1 0 1.4l-.7.7a1 1 0 1 1-1.4-1.4l.7-.7a1 1 0 0 1 1.4 0zM6.3 16.3a1 1 0 0 1 0 1.4l-.7.7a1 1 0 0 1-1.4-1.4l.7-.7a1 1 0 0 1 1.4 0z" fill="currentColor"/></svg>
+        </button>
+        <a href="index.html" class="btn btn-ghost btn-sm mp-back" data-i18n="mp_back">На сайт</a>
+        <a href="tel:+966539089099" class="btn btn-primary btn-sm btn-call" aria-label="Call">
+          <svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="M6.6 10.8a15.6 15.6 0 006.6 6.6l2.2-2.2a1 1 0 011-.24 11.4 11.4 0 003.6.58 1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1 11.4 11.4 0 00.58 3.6 1 1 0 01-.24 1z"/></svg>
+          <span data-i18n="top_call">Позвонить</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="mp-hero">
+    <div class="container">
+      <h1 data-i18n="mp_title">Наше меню</h1>
+      <p class="mp-hero-sub" data-i18n="mp_sub">Все блюда с фото и ценами · Медина</p>
+      <p class="mp-view-note" data-i18n="mp_view_hint" hidden>Чтобы заказать — отсканируйте QR-код на вашем столе</p>
+    </div>
+  </section>
+
+  <!-- Sticky category nav -->
+  <nav class="mp-catnav" id="mpCatnav">
+    <div class="container">
+      <div class="menu-tabs" id="catNav"></div>
+    </div>
+  </nav>
+
+  <!-- Menu sections -->
+  <main class="container mp-main" id="mpMain"></main>
+
+  <p class="container mp-note" data-i18n="mp_note">Цены в риялах (SAR). Фото могут незначительно отличаться.</p>
+
+  <!-- Footer -->
+  <footer class="mp-footer">
+    <div class="container mp-footer-inner">
+      <div>
+        <img src="assets/logo-white.png" alt="Kebab & Rice" class="mp-footer-logo" />
+        <p class="muted-2" data-i18n="foot_tagline">Узбекская кухня · Халяль · Медина</p>
+      </div>
+      <div class="mp-footer-info">
+        <p><span class="mi-sm" data-icon="map-pin" aria-hidden="true"></span> <span data-i18n="contact_addr_v">Airport Rd, Al Aridh, Madinah 42314</span></p>
+        <p><span class="mi-sm" data-icon="clock" aria-hidden="true"></span> <span data-i18n="contact_hours_v">Ежедневно, 12:00 – 02:00</span></p>
+        <p>
+          <a href="tel:+966539089099">+966 53 908 9099</a> ·
+          <a href="https://wa.me/966534776477" target="_blank" rel="noopener">WhatsApp</a> ·
+          <a href="https://www.instagram.com/kebabandrice/" target="_blank" rel="noopener">Instagram</a>
+        </p>
+        <p><a class="mp-footer-cta" href="index.html" data-i18n="mp_back">На сайт</a></p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="data.js"></script>
+  <script src="icons.js"></script>
+  <script src="menu.js"></script>
+  <script src="portfolio-mock.js"></script>
+  <script src="order.js"></script>
+</body>
+</html>
